@@ -1,0 +1,43 @@
+# 本地环境与密钥
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+*.egg-info/
+
+# Node / 前端构建产物
+node_modules/
+dist/
+dist-ssr/
+
+# IDE 与工具
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# 本地运行产物
+tmp/
+*.log
+
+# WorkBuddy 本地工作记录
+.workbuddy/
+
+# Java 后端（本仓库不发布 Java 版本，避免误提交）
+/src/
+/pom.xml
+/pom.xml.bak
+/target/
+/mvnw
+/mvnw.cmd
+/.mvn/
+/Dockerfile
+/yu-image-search-mcp-server/
+*.jar
+*.class
