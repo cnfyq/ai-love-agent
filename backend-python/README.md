@@ -11,7 +11,7 @@
 ## 2. 启动（Windows）
 
 ```bash
-cd D:\yu-ai-agent\backend-python
+cd backend-python
 
 # 1) 同步依赖
 uv sync
@@ -42,7 +42,7 @@ uv lock --upgrade    # 升级依赖并刷新锁文件
 ## 3. 启动前端
 
 ```bash
-cd D:\yu-ai-agent\yu-ai-agent-frontend
+cd yu-ai-agent-frontend
 npm install
 npm run dev
 ```
