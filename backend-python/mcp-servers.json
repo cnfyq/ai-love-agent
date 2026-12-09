@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "yu-image-search-mcp-server": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "mcp_server.server"],
+      "env": {
+        "PEXELS_API_KEY": "你的 Pexels API Key"
+      }
+    }
+  }
+}
