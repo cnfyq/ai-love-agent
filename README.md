@@ -70,3 +70,34 @@ npm run dev                   # 默认代理到 http://localhost:8123
 ## 注意
 
 仓库内**不含任何真实密钥**。`.env` 已被 `.gitignore` 排除，请勿提交。
+
+## 实现要点
+
+- **对话链路**：前端 → `/api` 路由 → `services/love_app.py` → LangChain 模型（DashScope 或 Ollama）；流式回复走 SSE 单独路由。
+- **记忆**：`RunnableWithMessageHistory` 管理上下文，存储后端由 `MEMORY_BACKEND` 控制（memory / file），`MEMORY_MAX_MESSAGES` 限制保留条数。
+- **RAG**：文档加载 → Token 切分 → 向量化 → PgVector；检索前做查询改写与多查询扩展，检索后按 `RAG_SIMILARITY_THRESHOLD` 过滤。
+- **工具**：`ToolRegistry` 统一注册，`@tool` + Pydantic 参数模型；终端工具默认关闭（`ENABLE_TERMINAL_TOOL`），属高危能力。
+- **Agent**：ReAct 循环交给 LangGraph，`ManusAgent` 与 `LoveToolAgent` 共用基类，靠 `AGENT_MAX_STEPS` 与 `doTerminate` 收敛任务。
+
+## 常见问题
+
+**1. 启动后一调用模型就报鉴权错误**
+
+`.env` 里的 `DASHSCOPE_API_KEY` 是占位值，需要换成自己在阿里云百炼申请的 Key；也可以把 `MODEL_PROVIDER` 改为 `ollama`，走本地模型（需先 `ollama pull` 对应模型）。
+
+**2. `pip install -e .` 安装很慢**
+
+换国内镜像：`pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple`
+
+**3. 开启 `RAG_ENABLED` 后检索结果为空**
+
+需要先在 PgVector 中完成文档入库（见 `app/rag/` 下的加载与切分逻辑），并确认 `EMBEDDING_MODEL` 与向量维度 `EMBEDDING_DIMENSIONS` 匹配。
+
+**4. 推送时报 `schannel: server closed abruptly`**
+
+国内网络访问 GitHub 时的常见 TLS 重置，给 Git 配上代理即可：
+
+```bash
+git config http.proxy http://127.0.0.1:你的代理端口
+```
+
